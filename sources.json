@@ -1,0 +1,22 @@
+[
+  {
+    "id": "vector-search-26ai-feb2026",
+    "title": "Oracle AI Vector Search User's Guide (26ai, February 2026)",
+    "url": "https://docs.oracle.com/cd/G47991_01/vecse/ai-vector-search-users-guide.pdf"
+  },
+  {
+    "id": "json-26ai",
+    "title": "Oracle JSON Developer's Guide (26ai)",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adjsn/json-developers-guide.pdf"
+  },
+  {
+    "id": "json-relational-duality-26ai-jan2026",
+    "title": "Oracle JSON-Relational Duality Developer's Guide (26ai, January 2026)",
+    "url": "https://docs.oracle.com/cd/G47991_01/jsnvu/json-relational-duality-developers-guide.pdf"
+  },
+  {
+    "id": "oracle-text-26ai-jan2026",
+    "title": "Oracle Text Application Developer's Guide (26ai, January 2026)",
+    "url": "https://docs.oracle.com/cd/G47991_01/ccapp/text-application-developers-guide.pdf"
+  }
+]

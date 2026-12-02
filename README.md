@@ -150,11 +150,33 @@ scp data/chunks.ndjson \
 | [requirements.txt](requirements.txt) | Python preparation dependencies; no Oracle driver required | |
 | [chunks.njson](requirements.txt) | Chunks file ready to use if you want to skip the Python preparation phase| |
 
-## References
 
- [Oracle 26ai RU 23.26.2: function-based vector indexes](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/april-2026-release-update-23.26.2.html)
+## Further reading and links
 
- [Embedding text locally with Ollama](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/convert-text-string-embedding-locally-ollama.html)
- [Generating text locally with Ollama](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/generate-text-locally-ollama.html)
- [Sizing the vector pool](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html)
- [Installing Ollama on Linux](https://docs.ollama.com/linux) 
+### Related examples
+
+- [JSON Full-Text Search with Oracle AI Database — example repository](https://github.com/JesusGitHubOracle/jlr-oracle-search)
+- [Oracle JSON: From relational to document store](https://github.com/JesusGitHubOracle/jlr-oracle-json)
+
+### Background and related blogs 
+
+- [Search and Chat with Your JSON Documents Using Oracle AI Database](https://medium.com/@jesus.leonardo.robles/search-and-chat-with-your-json-documents-using-oracle-ai-database-32629956fcac)
+- [Database & Cloud Technology Blog — JSON articles](https://blogs.oracle.com/coretec/category/crt-json)
+- [Oracle JSON Insights](https://www.oracle.com/database/what-is-json/technologies/database/)
+
+### Online documentation
+
+- [Oracle AI Vector Search documentation](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/)
+- [Oracle JSON in the database](https://docs.oracle.com/en/database/oracle/oracle-database/26/adjsn/json-in-oracle-database.html)
+- [Query JSON data](https://docs.oracle.com/en/database/oracle/oracle-database/26/adjsn/query-json-data.html)
+- [Index JSON data](https://docs.oracle.com/en/database/oracle/oracle-database/26/adjsn/overview-indexing-json-data.html)
+- [SQL/JSON path expression syntax](https://docs.oracle.com/en/database/oracle/oracle-database/26/adjsn/sql-json-path-expression-syntax.html)
+- [Oracle AI Database JSON Developer’s Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/adjsn/)
+- [Oracle AI Vector Search User’s Guide](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/)
+- [Release Update 23.26.2 — introduction of function-based HNSW indexes](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/april-2026-release-update-23.26.2.html)
+- [HNSW index syntax and parameters, including function-based indexes](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/hierarchical-navigable-small-world-index-syntax-and-parameters.html) 
+- [Generate answers with DBMS_VECTOR.UTL_TO_GENERATE_TEXT](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/utl_to_generate_text-dbms_vector.html)
+ * [Oracle 26ai RU 23.26.2: function-based vector indexes](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/april-2026-release-update-23.26.2.html)
+ * [Embedding text locally with Ollama](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/convert-text-string-embedding-locally-ollama.html)
+ * [Generating text locally with Ollama](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/generate-text-locally-ollama.html)
+ * [Sizing the vector pool](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html)

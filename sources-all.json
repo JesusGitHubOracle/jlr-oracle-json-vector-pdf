@@ -1,0 +1,412 @@
+[
+  {
+    "id": "advanced-cluster-file-system-administrators-guide-af2cdd09",
+    "title": "advanced-cluster-file-system-administrators-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/acfsg/advanced-cluster-file-system-administrators-guide.pdf"
+  },
+  {
+    "id": "data-cartridge-developers-guide-3adf231f",
+    "title": "data-cartridge-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/addci/data-cartridge-developers-guide.pdf"
+  },
+  {
+    "id": "json-developers-guide-ae3382a3",
+    "title": "json-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adjsn/json-developers-guide.pdf"
+  },
+  {
+    "id": "securefiles-and-large-objects-developers-guide-ee3bde65",
+    "title": "securefiles-and-large-objects-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adlob/securefiles-and-large-objects-developers-guide.pdf"
+  },
+  {
+    "id": "object-relational-developers-guide-be0912f1",
+    "title": "object-relational-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adobj/object-relational-developers-guide.pdf"
+  },
+  {
+    "id": "database-transactional-event-queues-and-advanced-queuing-users-guide-9ba74475",
+    "title": "database-transactional-event-queues-and-advanced-queuing-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adque/database-transactional-event-queues-and-advanced-queuing-users-guide.pdf"
+  },
+  {
+    "id": "workspace-manager-developers-guide-044e15ac",
+    "title": "workspace-manager-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adwsm/workspace-manager-developers-guide.pdf"
+  },
+  {
+    "id": "xml-db-developers-guide-bdfb12b1",
+    "title": "xml-db-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adxdb/xml-db-developers-guide.pdf"
+  },
+  {
+    "id": "xml-developers-kit-programmers-guide-5398d998",
+    "title": "xml-developers-kit-programmers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/adxdk/xml-developers-kit-programmers-guide.pdf"
+  },
+  {
+    "id": "ai-enablement-guide-c30d4863",
+    "title": "ai-enablement-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/aienb/ai-enablement-guide.pdf"
+  },
+  {
+    "id": "database-gateway-appc-installation-and-configuration-guide-aix-5l-based-systems--0bb86425",
+    "title": "database-gateway-appc-installation-and-configuration-guide-aix-5l-based-systems-64-bit-hp-ux-itanium-solaris-operating-system-sparc-64-bit-linux-x86-and-linux-x86-64",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/appci/database-gateway-appc-installation-and-configuration-guide-aix-5l-based-systems-64-bit-hp-ux-itanium-solaris-operating-system-sparc-64-bit-linux-x86-and-linux-x86-64.pdf"
+  },
+  {
+    "id": "database-gateway-appc-installation-and-configuration-guide-microsoft-windows-7d31dd00",
+    "title": "database-gateway-appc-installation-and-configuration-guide-microsoft-windows",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/appcw/database-gateway-appc-installation-and-configuration-guide-microsoft-windows.pdf"
+  },
+  {
+    "id": "database-gateway-appc-users-guide-5365c2bf",
+    "title": "database-gateway-appc-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/appug/database-gateway-appc-users-guide.pdf"
+  },
+  {
+    "id": "providers-asp-net-developers-guide-d7c2d5ae",
+    "title": "providers-asp-net-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/aspnt/providers-asp-net-developers-guide.pdf"
+  },
+  {
+    "id": "autonomous-health-framework-users-guide-577f1c18",
+    "title": "autonomous-health-framework-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/atnms/autonomous-health-framework-users-guide.pdf"
+  },
+  {
+    "id": "oracle-ai-database-backup-and-recovery-users-guide-12244448",
+    "title": "oracle-ai-database-backup-and-recovery-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/oracle-ai-database-backup-and-recovery-users-guide.pdf"
+  },
+  {
+    "id": "xml-c-api-reference-abd12039",
+    "title": "xml-c-api-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/cpxml/xml-c-api-reference.pdf"
+  },
+  {
+    "id": "clusterware-administration-and-deployment-guide-b3e24e24",
+    "title": "clusterware-administration-and-deployment-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/cwadd/clusterware-administration-and-deployment-guide.pdf"
+  },
+  {
+    "id": "enterprise-user-security-administrators-guide-deb3affb",
+    "title": "enterprise-user-security-administrators-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbimi/enterprise-user-security-administrators-guide.pdf"
+  },
+  {
+    "id": "oracle-database-recommended-patch-maintenance-databases-deployed-oracle-data-gua-a38f2b4f",
+    "title": "oracle-database-recommended-patch-maintenance-databases-deployed-oracle-data-guard",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbpdg/oracle-database-recommended-patch-maintenance-databases-deployed-oracle-data-guard.pdf"
+  },
+  {
+    "id": "opatchauto-oracle-data-guard-c7e52993",
+    "title": "opatchauto-oracle-data-guard",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbpod/opatchauto-oracle-data-guard.pdf"
+  },
+  {
+    "id": "opatchauto-rac-d40961f0",
+    "title": "opatchauto-rac",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbpor/opatchauto-rac.pdf"
+  },
+  {
+    "id": "oracle-ai-database-recommended-patch-maintenance-oracle-real-application-cluster-8881adb9",
+    "title": "oracle-ai-database-recommended-patch-maintenance-oracle-real-application-clusters",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbprc/oracle-ai-database-recommended-patch-maintenance-oracle-real-application-clusters.pdf"
+  },
+  {
+    "id": "oracle-ai-database-patch-maintenance-using-database-configuration-assistant-188aab10",
+    "title": "oracle-ai-database-patch-maintenance-using-database-configuration-assistant",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbpsi/oracle-ai-database-patch-maintenance-using-database-configuration-assistant.pdf"
+  },
+  {
+    "id": "opatch-si-b49acd80",
+    "title": "opatch-si",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbpss/opatch-si.pdf"
+  },
+  {
+    "id": "database-patch-maintenance-guidelines-a750470c",
+    "title": "database-patch-maintenance-guidelines",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dbptc/database-patch-maintenance-guidelines.pdf"
+  },
+  {
+    "id": "data-guard-broker-63791d4b",
+    "title": "data-guard-broker",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dgbkr/data-guard-broker.pdf"
+  },
+  {
+    "id": "oracle-data-masking-and-subsetting-users-guide-cc14cfe5",
+    "title": "oracle-data-masking-and-subsetting-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dmksb/oracle-data-masking-and-subsetting-users-guide.pdf"
+  },
+  {
+    "id": "sql-translation-and-migration-guide-508cf082",
+    "title": "sql-translation-and-migration-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/drdaa/sql-translation-and-migration-guide.pdf"
+  },
+  {
+    "id": "database-gateway-drda-users-guide-89c1073b",
+    "title": "database-gateway-drda-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/drdag/database-gateway-drda-users-guide.pdf"
+  },
+  {
+    "id": "provider-drda-users-guide-a3d0560c",
+    "title": "provider-drda-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/drdas/provider-drda-users-guide.pdf"
+  },
+  {
+    "id": "oracle-ai-database-telemetry-streaming-developers-guide-3183149f",
+    "title": "oracle-ai-database-telemetry-streaming-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dshdg/oracle-ai-database-telemetry-streaming-developers-guide.pdf"
+  },
+  {
+    "id": "database-vault-administrators-guide-5e9df1cc",
+    "title": "database-vault-administrators-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dvadm/database-vault-administrators-guide.pdf"
+  },
+  {
+    "id": "database-vault-getting-started-guide-a92d7107",
+    "title": "database-vault-getting-started-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/dvgsg/database-vault-getting-started-guide.pdf"
+  },
+  {
+    "id": "database-gateway-sql-server-users-guide-d412f115",
+    "title": "database-gateway-sql-server-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/gmswn/database-gateway-sql-server-users-guide.pdf"
+  },
+  {
+    "id": "oracle-ai-database-gdsctl-command-line-utility-reference-d3915221",
+    "title": "oracle-ai-database-gdsctl-command-line-utility-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/gsctl/oracle-ai-database-gdsctl-command-line-utility-reference.pdf"
+  },
+  {
+    "id": "heterogeneous-connectivity-users-guide-6a12cbf1",
+    "title": "heterogeneous-connectivity-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/heter/heterogeneous-connectivity-users-guide.pdf"
+  },
+  {
+    "id": "database-memory-guide-a67b3662",
+    "title": "database-memory-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/inmem/database-memory-guide.pdf"
+  },
+  {
+    "id": "jdbc-developers-guide-4feef563",
+    "title": "jdbc-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/jjdbc/jdbc-developers-guide.pdf"
+  },
+  {
+    "id": "java-developers-guide-9f7c4a58",
+    "title": "java-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/jjdev/java-developers-guide.pdf"
+  },
+  {
+    "id": "universal-connection-pool-developers-guide-350c6d17",
+    "title": "universal-connection-pool-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/jjucp/universal-connection-pool-developers-guide.pdf"
+  },
+  {
+    "id": "sqlj-developers-guide-8784cc80",
+    "title": "sqlj-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/jsqlj/sqlj-developers-guide.pdf"
+  },
+  {
+    "id": "oracle-c-call-interface-developers-guide-8dcc165d",
+    "title": "oracle-c-call-interface-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/lncpp/oracle-c-call-interface-developers-guide.pdf"
+  },
+  {
+    "id": "oracle-call-interface-developers-guide-cdcf56f2",
+    "title": "oracle-call-interface-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/lnoci/oracle-call-interface-developers-guide.pdf"
+  },
+  {
+    "id": "database-pl-sql-language-reference-7cec350e",
+    "title": "database-pl-sql-language-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/database-pl-sql-language-reference.pdf"
+  },
+  {
+    "id": "multitenant-administrators-guide-4ce24db6",
+    "title": "multitenant-administrators-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/multi/multitenant-administrators-guide.pdf"
+  },
+  {
+    "id": "oracle-ai-database-26ai-new-features-guide-a566590a",
+    "title": "oracle-ai-database-26ai-new-features-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/oracle-ai-database-26ai-new-features-guide.pdf"
+  },
+  {
+    "id": "database-globalization-support-guide-3f146c45",
+    "title": "database-globalization-support-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/nlspg/database-globalization-support-guide.pdf"
+  },
+  {
+    "id": "oracle-database-client-installation-guide-microsoft-windows-2e3ad0e5",
+    "title": "oracle-database-client-installation-guide-microsoft-windows",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/ntcli/oracle-database-client-installation-guide-microsoft-windows.pdf"
+  },
+  {
+    "id": "services-microsoft-transaction-server-developers-guide-893ee1f7",
+    "title": "services-microsoft-transaction-server-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/ntmts/services-microsoft-transaction-server-developers-guide.pdf"
+  },
+  {
+    "id": "database-gateway-odbc-users-guide-eaa6efba",
+    "title": "database-gateway-odbc-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/odbcu/database-gateway-odbc-users-guide.pdf"
+  },
+  {
+    "id": "olap-java-api-developers-guide-69b9f6ac",
+    "title": "olap-java-api-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/olaap/olap-java-api-developers-guide.pdf"
+  },
+  {
+    "id": "olap-dml-reference-2ba47b43",
+    "title": "olap-dml-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/oladm/olap-dml-reference.pdf"
+  },
+  {
+    "id": "olap-users-guide-a3005d5e",
+    "title": "olap-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/olaug/olap-users-guide.pdf"
+  },
+  {
+    "id": "olap-expression-syntax-reference-744ed750",
+    "title": "olap-expression-syntax-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/olaxs/olap-expression-syntax-reference.pdf"
+  },
+  {
+    "id": "provider-ole-db-developers-guide-fef38625",
+    "title": "provider-ole-db-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/oledb/provider-ole-db-developers-guide.pdf"
+  },
+  {
+    "id": "label-security-administrators-guide-c0eb22dc",
+    "title": "label-security-administrators-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/olsag/label-security-administrators-guide.pdf"
+  },
+  {
+    "id": "olap-provider-ole-db-developers-guide-52645f14",
+    "title": "olap-provider-ole-db-developers-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/oopod/olap-provider-ole-db-developers-guide.pdf"
+  },
+  {
+    "id": "automatic-storage-management-administrators-guide-dfcdec77",
+    "title": "automatic-storage-management-administrators-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/ostmg/automatic-storage-management-administrators-guide.pdf"
+  },
+  {
+    "id": "database-gateway-installation-and-configuration-guide-aix-5l-based-systems-64-bi-6c92a325",
+    "title": "database-gateway-installation-and-configuration-guide-aix-5l-based-systems-64-bit-hp-ux-itanium-solaris-operating-system-sparc-64-bit-linux-x86-and-linux-x86-64",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/otgis/database-gateway-installation-and-configuration-guide-aix-5l-based-systems-64-bit-hp-ux-itanium-solaris-operating-system-sparc-64-bit-linux-x86-and-linux-x86-64.pdf"
+  },
+  {
+    "id": "database-gateway-installation-and-configuration-guide-microsoft-windows-9b1bdd20",
+    "title": "database-gateway-installation-and-configuration-guide-microsoft-windows",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/otgiw/database-gateway-installation-and-configuration-guide-microsoft-windows.pdf"
+  },
+  {
+    "id": "licensing-information-user-manual-oracle-private-ai-services-container-e7bc4a22",
+    "title": "licensing-information-user-manual-oracle-private-ai-services-container",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/paili/licensing-information-user-manual-oracle-private-ai-services-container.pdf"
+  },
+  {
+    "id": "oracle-ai-database-real-application-testing-guide-d5818001",
+    "title": "oracle-ai-database-real-application-testing-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/ratug/oracle-ai-database-real-application-testing-guide.pdf"
+  },
+  {
+    "id": "oracle-ai-database-backup-and-recovery-reference-0c97291e",
+    "title": "oracle-ai-database-backup-and-recovery-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/rcmrf/oracle-ai-database-backup-and-recovery-reference.pdf"
+  },
+  {
+    "id": "real-application-clusters-installation-guide-linux-and-unix-4d65c88b",
+    "title": "real-application-clusters-installation-guide-linux-and-unix",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/rilin/real-application-clusters-installation-guide-linux-and-unix.pdf"
+  },
+  {
+    "id": "data-guard-concepts-and-administration-655d1d73",
+    "title": "data-guard-concepts-and-administration",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/data-guard-concepts-and-administration.pdf"
+  },
+  {
+    "id": "oracle-globally-distributed-ai-database-guide-cb4a2775",
+    "title": "oracle-globally-distributed-ai-database-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/shard/oracle-globally-distributed-ai-database-guide.pdf"
+  },
+  {
+    "id": "oracle-database-sql-firewall-users-guide-d2627544",
+    "title": "oracle-database-sql-firewall-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlfw/oracle-database-sql-firewall-users-guide.pdf"
+  },
+  {
+    "id": "sql-language-quick-reference-862a39a7",
+    "title": "sql-language-quick-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlqr/sql-language-quick-reference.pdf"
+  },
+  {
+    "id": "sqlplus-users-guide-and-reference-efe79390",
+    "title": "sqlplus-users-guide-and-reference",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqpug/sqlplus-users-guide-and-reference.pdf"
+  },
+  {
+    "id": "oracle-ai-database-utilities-guide-00fcc53d",
+    "title": "oracle-ai-database-utilities-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sutil/oracle-ai-database-utilities-guide.pdf"
+  },
+  {
+    "id": "get-started-java-development-28149812",
+    "title": "get-started-java-development",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/tdpjd/get-started-java-development.pdf"
+  },
+  {
+    "id": "database-gateway-informix-users-guide-f3f09fbd",
+    "title": "database-gateway-informix-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/tginu/database-gateway-informix-users-guide.pdf"
+  },
+  {
+    "id": "database-gateway-sybase-users-guide-d95705db",
+    "title": "database-gateway-sybase-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsyu/database-gateway-sybase-users-guide.pdf"
+  },
+  {
+    "id": "database-gateway-teradata-users-guide-202cd250",
+    "title": "database-gateway-teradata-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/tgteu/database-gateway-teradata-users-guide.pdf"
+  },
+  {
+    "id": "oracle-ai-database-upgrade-guide-7ad81432",
+    "title": "oracle-ai-database-upgrade-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-ai-database-upgrade-guide.pdf"
+  },
+  {
+    "id": "vldb-and-partitioning-guide-11d20e8a",
+    "title": "vldb-and-partitioning-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/vldbg/vldb-and-partitioning-guide.pdf"
+  },
+  {
+    "id": "ai-database-gateway-websphere-mq-installation-and-users-guide-ec5bbf1e",
+    "title": "ai-database-gateway-websphere-mq-installation-and-users-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/wsmqg/ai-database-gateway-websphere-mq-installation-and-users-guide.pdf"
+  },
+  {
+    "id": "oracle-ai-database-free-installation-guide-microsoft-windows-4d4b52d9",
+    "title": "oracle-ai-database-free-installation-guide-microsoft-windows",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinw/oracle-ai-database-free-installation-guide-microsoft-windows.pdf"
+  },
+  {
+    "id": "oracle-ai-database-xstream-guide-bc2d4dd9",
+    "title": "oracle-ai-database-xstream-guide",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/xstrm/oracle-ai-database-xstream-guide.pdf"
+  },
+  {
+    "id": "fortran-supplement-oracle-precompilers-cebe0a69",
+    "title": "fortran-supplement-oracle-precompilers",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/zzfor/fortran-supplement-oracle-precompilers.pdf"
+  },
+  {
+    "id": "developers-guide-oracle-precompilers-0f0c8fb8",
+    "title": "developers-guide-oracle-precompilers",
+    "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/zzpre/developers-guide-oracle-precompilers.pdf"
+  }
+]

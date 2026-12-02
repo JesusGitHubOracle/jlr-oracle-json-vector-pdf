@@ -1,0 +1,11 @@
+{
+  "provider": "ollama",
+  "model": "nomic-embed-text:v1.5",
+  "dimensions": 768,
+  "document_prefix": "search_document: ",
+  "query_prefix": "search_query: ",
+  "chunk_size": 800,
+  "chunk_overlap": 120,
+  "splitter": "recursive-character-v1",
+  "distance": "COSINE"
+}

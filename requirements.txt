@@ -1,0 +1,7 @@
+pypdf>=6,<8
+langchain-core>=1,<2
+langchain-text-splitters>=1,<2
+python-dotenv>=1,<2
+certifi>=2025
+
+fonttools>=4,<5

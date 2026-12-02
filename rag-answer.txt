@@ -1,0 +1,63 @@
+
+ANSWER                                                                                                        
+--------------------------------------------------------------------------------------------------------------
+Here’s a breakdown of the differences between document-centric and data-centric approaches, based on the
+provided excerpts:
+
+**Document-Centric Approach:**
+
+*   **Primary Data Format:** Applications primarily use JSON documents as their core data structure [1, 2].
+*   **Hierarchy:** JSON documents are inherently hierarchical, reflecting relationships within the application
+[1].
+*   **Use Cases:** This approach is suitable for applications like scheduling (students, teachers, courses)
+where information is duplicated across different document types [1].
+*   **Manipulation:** Developers can manipulate these documents using tools and languages they are familiar
+with, such as JSON document APIs (Oracle Database API for MongoDB, ORDS), SQL/JSON1 functions, or general
+programming languages [2, 3].
+*   **Duality Views:** Duality views are created to connect these JSON documents with relational data for
+updates and querying [3].
+
+**Data-Centric Approach:**
+
+*   **Primary Data Format:** Applications primarily use normalized relational data (tables) [4, 5].
+*   **Use Cases:** This approach is used for database analytics, reporting, and machine learning where data is
+typically stored and accessed as table rows and columns [3, 5].
+*   **Duality Views:** Duality views are created to map relational table data to JSON document views, often to
+provide JSON views for client applications [4, 5].
+
+**Key Differences Summarized:**
+
+The main difference lies in the *primary data format* used by the application. Document-centric uses JSON
+documents, while data-centric uses normalized relational tables. Duality views are employed in both approaches
+to bridge the gap between these formats, allowing for updates and querying of data, regardless of its original
+format [3]. [1, 2, 3, 4, 5]
+
+It's important to note that the excerpts emphasize that duality views can be used in *either* approach—to
+connect JSON documents to relational data or to present JSON documents from relational data.
+
+
+1 row selected. 
+
+
+Source Document                                                                Page
+------ ---------------------------------------------------------------------- -----
+PDF link                                                                                                 
+---------------------------------------------------------------------------------------------------------
+     1 Oracle JSON-Relational Duality Developer's Guide (26ai, January 2026)     18 
+https://docs.oracle.com/cd/G47991_01/jsnvu/json-relational-duality-developers-guide.pdf#page=18          
+
+     2 Oracle JSON-Relational Duality Developer's Guide (26ai, January 2026)     17 
+https://docs.oracle.com/cd/G47991_01/jsnvu/json-relational-duality-developers-guide.pdf#page=17          
+
+     3 Oracle JSON-Relational Duality Developer's Guide (26ai, January 2026)     12 
+https://docs.oracle.com/cd/G47991_01/jsnvu/json-relational-duality-developers-guide.pdf#page=12          
+
+     4 Oracle JSON-Relational Duality Developer's Guide (26ai, January 2026)     14 
+https://docs.oracle.com/cd/G47991_01/jsnvu/json-relational-duality-developers-guide.pdf#page=14          
+
+     5 Oracle JSON-Relational Duality Developer's Guide (26ai, January 2026)     14 
+https://docs.oracle.com/cd/G47991_01/jsnvu/json-relational-duality-developers-guide.pdf#page=14          
+
+
+5 rows selected. 
+

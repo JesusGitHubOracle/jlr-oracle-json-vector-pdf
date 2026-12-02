@@ -1,9 +1,8 @@
-"""Download Oracle PDFs and prepare JSON chunks; all AI calls run through SQL."""
+"""Download PDFs and prepare JSON chunks without an Oracle connection or model calls."""
 from __future__ import annotations
 import argparse, hashlib, json, os, re, sys, ssl
 import certifi
 from dataclasses import dataclass
-from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterator
@@ -18,6 +17,7 @@ TLS_CONTEXT = ssl.create_default_context(cafile=os.getenv('SSL_CERT_FILE') or ce
 DATA = ROOT / 'data'
 CHUNKS = DATA / 'chunks.ndjson'
 BOOKS = 'https://docs.oracle.com/en/database/oracle/oracle-database/26/books.html'
+PREPARATION_CONFIG = ROOT / 'preparation.json'
 
 
 @dataclass(frozen=True)
@@ -29,17 +29,20 @@ class Settings:
     query_prefix: str = 'search_query: '
     chunk_size: int = 800
     chunk_overlap: int = 120
-    batch_size: int = 16
 
     def __post_init__(self):
         if self.provider != 'ollama':
             raise ValueError('This preparation demo requires the Ollama profile.')
         if not isinstance(self.dimensions, int) or isinstance(self.dimensions, bool) or (not 1 <= self.dimensions <= 4096):
             raise ValueError('Embedding dimensions must be between 1 and 4096.')
+        if any(isinstance(v, bool) or not isinstance(v, int) for v in (self.chunk_size, self.chunk_overlap)):
+            raise ValueError('Chunk size and overlap must be integers.')
         if not 100 <= self.chunk_size <= 8000 or not 0 <= self.chunk_overlap < self.chunk_size:
             raise ValueError('Use chunk_size 100..8000 and overlap smaller than chunk_size.')
-        if not 1 <= self.batch_size <= 32:
-            raise ValueError('Batch size must be 1..32.')
+        if not isinstance(self.model, str) or not self.model.strip():
+            raise ValueError('Model name must be a nonempty string.')
+        if not all(isinstance(v, str) for v in (self.document_prefix, self.query_prefix)):
+            raise ValueError('Document and query prefixes must be strings.')
 
     def profile(self):
         return {'provider': self.provider, 'model': self.model, 'dimensions': self.dimensions, 'document_prefix': self.document_prefix if self.provider == 'ollama' else None, 'query_prefix': self.query_prefix if self.provider == 'ollama' else None, 'chunk_size': self.chunk_size, 'chunk_overlap': self.chunk_overlap, 'splitter': 'recursive-character-v1', 'distance': 'COSINE'}
@@ -152,7 +155,7 @@ def prepare(sources, cfg, max_pages=None):
                     line = json.dumps(chunk, ensure_ascii=False)
                     if len(line.encode('utf-8')) > 32767:
                         raise ValueError('Prepared NDJSON line exceeds the SQL file reader limit (32767 bytes). '
-                                         'Reduce the Oracle chunk size and prepare again.')
+                                         'Reduce chunk_size in preparation.json and prepare again.')
                     out.write(line + '\n')
                     count += 1
                 print(f'{source["id"]}: {count - before} chunks', flush=True)
@@ -163,63 +166,39 @@ def prepare(sources, cfg, max_pages=None):
         part.unlink(missing_ok=True)
     print(f'Prepared {count} chunks. No embeddings have been generated.')
 
-def connect():
-    import getpass
-    import oracledb
-    user = os.getenv('ORACLE_USER', 'JSON_VECTOR_PDF')
-    password = os.getenv('ORACLE_PASSWORD') or getpass.getpass(f'Oracle password for {user}: ')
-    return oracledb.connect(user=user, password=password,
-                           dsn=os.getenv('ORACLE_DSN', 'localhost:1521/FREEPDB1'))
+def settings_from_file(path: Path) -> Settings:
+    """Read the intended profile locally; preparation never connects to Oracle.
 
-def json_object(value):
-    if hasattr(value, 'read'):
-        value = value.read()
-    return json.loads(value) if isinstance(value, (str, bytes)) else value
-
-def settings_from_database(connection) -> Settings:
-    """Read the profile owned by PL/SQL; preparation ignores model env vars."""
-    with connection.cursor() as cur:
-        cur.execute('SELECT SETTINGS FROM PDF_RAG_CONFIG WHERE ID=1')
-        row = cur.fetchone()
-    if row is None:
-        raise ValueError('Run 02-json-col-configuration.sql before preparing PDFs.')
-    profile = json_object(row[0])
+    Model fields are metadata for the subsequent SQL embedding step. Keeping
+    the profile unchanged preserves existing chunk IDs and resume behavior.
+    """
+    profile = json.loads(path.read_text(encoding='utf-8'))
     required = {'provider', 'model', 'dimensions', 'document_prefix', 'query_prefix',
                 'chunk_size', 'chunk_overlap', 'splitter', 'distance'}
-    if set(profile) != required:
-        raise ValueError('Unsupported database profile. Run the mixed-mode SQL configuration.')
-    if profile['provider'] != 'ollama' or profile['splitter'] != 'recursive-character-v1' or profile['distance'] != 'COSINE':
-        raise ValueError('Preparation requires the supported Ollama/cosine/chunker profile.')
-    values = {k: profile[k] for k in required - {'splitter', 'distance'}}
-    # Native Oracle JSON can decode integral JSON numbers as Decimal or float.
-    for key in ('dimensions', 'chunk_size', 'chunk_overlap'):
-        value = values[key]
-        if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
-            raise ValueError(f'Database {key} must be an integer.')
-        try:
-            if int(value) != value:
-                raise ValueError(f'Database {key} must be an integer.')
-            values[key] = int(value)
-        except (OverflowError, ValueError) as exc:
-            raise ValueError(f'Database {key} must be a finite integer.') from exc
-    cfg = Settings(**values)
+    if not isinstance(profile, dict) or set(profile) != required:
+        raise ValueError('Preparation config must contain exactly: ' + ', '.join(sorted(required)))
+    if profile['splitter'] != 'recursive-character-v1' or profile['distance'] != 'COSINE':
+        raise ValueError('Preparation requires recursive-character-v1 splitting and COSINE distance.')
+    cfg = Settings(**{k: profile[k] for k in required - {'splitter', 'distance'}})
     if cfg.profile() != profile:
-        raise ValueError('Database profile contains invalid model or chunking settings.')
+        raise ValueError('Invalid preparation profile.')
     return cfg
 
 def main(argv=None):
     load_dotenv(ROOT / '.env')
     parser = argparse.ArgumentParser(
-        description='Download PDFs and prepare JSON chunks. Configure, embed, search and ask through the standalone SQL scripts.')
+        description='Download PDFs and prepare JSON chunks without a database connection. SQL scripts handle embeddings, indexing and RAG.')
     sub = parser.add_subparsers(dest='command', required=True)
     cat = sub.add_parser('catalog', help='Discover PDF links without downloading them')
     cat.add_argument('--output', type=Path, default=ROOT / 'sources-all.json')
     dl = sub.add_parser('download', help='Download PDFs listed in the source manifest')
     dl.add_argument('--manifest', type=Path, default=ROOT / 'sources.json')
     dl.add_argument('--refresh', action='store_true')
-    prep = sub.add_parser('prepare', help='Read the Oracle profile and prepare NDJSON; no model calls')
+    prep = sub.add_parser('prepare', help='Read a local preparation profile and prepare NDJSON; no database or model calls')
     prep.add_argument('--manifest', type=Path, default=ROOT / 'sources.json')
     prep.add_argument('--max-pages', type=int)
+    prep.add_argument('--config', type=Path, default=PREPARATION_CONFIG,
+                      help='Local JSON preparation profile (default: preparation.json beside this script)')
     args = parser.parse_args(argv)
     if args.command == 'catalog':
         catalog(args.output)
@@ -228,8 +207,7 @@ def main(argv=None):
     else:
         if args.max_pages is not None and args.max_pages < 1:
             parser.error('--max-pages must be positive')
-        with connect() as connection:
-            cfg = settings_from_database(connection)
+        cfg = settings_from_file(args.config)
         prepare(manifest(args.manifest), cfg, args.max_pages)
 
 if __name__ == '__main__':

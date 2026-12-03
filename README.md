@@ -11,7 +11,7 @@ The demo covers these steps:
 
 ## Requirements
 
-- **Oracle AI Database 26ai RU 23.26.2 or later**, with sufficient vector memory at the instance and PDB levels. [Oracle AI Database Free](https://www.oracle.com/database/free/get-started/) can be used for this demo.
+- **Oracle AI Database 26ai RU 23.26.2 or later**, with sufficient vector memory at the instance and PDB levels.  
 - **Ollama**, with sufficient RAM and disk space for `nomic-embed-text:v1.5` and `gemma3:4b`.
 - **Python 3.10+ and pip**, with internet access for downloading PDFs and dependencies.
 - **SQLcl**, a DBA connection for setup, and an application-user connection for loading and search.

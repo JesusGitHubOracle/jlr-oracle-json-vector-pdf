@@ -1,8 +1,8 @@
 # Build a Local RAG Implementation with Oracle AI Vector Search and Oracle JSON
 
-This repository demonstrates local retrieval-augmented generation (RAG) using Oracle documentation PDFs, Oracle AI Database, and Ollama. Nomic generates embeddings, and Gemma answers questions using retrieved excerpts and source references. No external AI service API keys or credits are required.
+This repository walks you through local retrieval-augmented generation (RAG) using Oracle documentation PDFs, Oracle AI Database, and Ollama. Nomic generates embeddings, and Gemma answers questions using retrieved excerpts and source references. No external AI service API keys or credits are required.
 
-The demo covers these steps:
+The scripts cover these steps:
 
 - Download PDFs and prepare JSON chunks with `pdf_util.py`.
 - Load chunks into Oracle and store embeddings alongside their text and metadata.
@@ -11,7 +11,7 @@ The demo covers these steps:
 
 ## Requirements
 
-- **Oracle AI Database 26ai RU 23.26.2 or later**, with sufficient vector memory at the instance and PDB levels.  
+- **Oracle AI Database 26ai RU 23.26.2 or later**, with sufficient vector memory at the instance and PDB levels. [Oracle AI Database Free](https://www.oracle.com/database/free/get-started/) can be used for this demo.
 - **Ollama**, with sufficient RAM and disk space for `nomic-embed-text:v1.5` and `gemma3:4b`.
 - **Python 3.10+ and pip**, with internet access for downloading PDFs and dependencies.
 - **SQLcl**, a DBA connection for setup, and an application-user connection for loading and search.
@@ -27,7 +27,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 sudo systemctl enable --now ollama
 ```
 
-For macOS or Windows, install and start the [Ollama application](https://ollama.com/download). On the Ollama host, download the models and verify the service:
+For macOS or Windows, install and start the [Ollama application](https://ollama.com/download). On the Ollama host, download the **models** and verify the service:
 
 ```bash
 ollama pull nomic-embed-text:v1.5
@@ -38,11 +38,11 @@ curl -fsS "http://127.0.0.1:11434/api/tags"
 
 If Oracle runs on another machine or in a container, [configure Ollama to accept connections](https://docs.ollama.com/faq#how-do-i-configure-ollama-server), for example with `OLLAMA_HOST=0.0.0.0:11434`, and restart it. Permit access only from the database host on your private network; the local Ollama API has no built-in authentication.
 
-## Prepare PDFs with Python
+## Prepare PDFs with the Python utility (pdf_util.py)
 
-A virtual environment is **recommended**, but is not required by the utility itself. Some OS-managed Python installations require an isolated environment to install packages; see the [Python virtual-environment guide](https://docs.python.org/3/library/venv.html).
+A Python virtual environment is **recommended**, but is not required by the utility itself. Some OS-managed Python installations require an isolated environment to install packages; see the [Python virtual-environment guide](https://docs.python.org/3/library/venv.html).
 
-From the directory containing `pdf_util.py`, install the dependencies in your chosen Python environment:
+From the directory containing `[pdf_util.py](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/pdf_util.py)`, install the dependencies in your chosen Python environment:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -59,73 +59,17 @@ python pdf_util.py prepare
 
 Output is `data/chunks.ndjson`. For a small trial, run `python pdf_util.py prepare --max-pages 40`; the limit applies to each PDF. A custom local profile can be selected with `--config path/to/profile.json`.
 
-Alternatively, download the supplied [chunks.ndjson](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/chunks.ndjson) and copy it to the database server, skipping Python preparation.
+Alternatively, download the supplied [chunks.ndjson](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/chunks.ndjson) and copy it to a folder accessible from the database server, skipping Python preparation.
 
 ## Configure Oracle and run the SQL
 
 Run whole SQL files with SQLcl. The defaults use schema `JSON_VECTOR_PDF`, PDB `FREEPDB1`, and import directory object `PDF_IMPORT`.
 
-1. Edit [00-settings.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/00-settings.sql): set the PDB, schema, tablespace, import path, and Ollama hostname/port. 
-2. On the database server, as the Oracle OS account, create the folder matching `import_path` and copy in the chunks file. For a remote server:
-
-   ```bash
-   ssh oracle@oracle-server 'mkdir -p /home/oracle/pdf_files'
-   scp data/chunks.ndjson oracle@oracle-server:/home/oracle/pdf_files/chunks.ndjson
-   ```
-
-   For the local Podman container instead:
-
-   ```bash
-   podman exec --user oracle oracle-free mkdir -p /home/oracle/pdf_files
-   podman cp data/chunks.ndjson oracle-free:/home/oracle/pdf_files/chunks.ndjson
-   podman exec --user root oracle-free chown oracle:oinstall /home/oracle/pdf_files/chunks.ndjson
-   ```
-
-3. As **SYS/authorized DBA**, run the user setup; it selects the configured PDB and prompts for a password:
-
-   ```sql
-   @01-create-db-user.sql
-   ```
-
-   To reuse a schema, apply only the required grants, directory setup and ACL block as a DBA.
-   
-5. Connect as the **application user in the target PDB**, then configure, load, embed, and estimate memory:
-
-   ```sql
-   CONNECT JSON_VECTOR_PDF@localhost:1521/FREEPDB1
-   @02-json-col-configuration.sql
-   @02a-load-chunks.sql
-   @02b-generate-embeddings.sql
-   @03a-index-memory.sql
-   ```
-
-   Adjust the connection for your deployment. Existing configuration rows are preserved; changing `00-settings.sql` does not update them automatically. Review/update `PDF_RAG_CONFIG` and `PDF_RAG_RUNTIME` explicitly when reusing a schema. Staging is replaced on reload; existing collection documents are preserved.
-6. Review the advisor estimate and available vector memory **before index creation**. A DBA can inspect `V$VECTOR_MEMORY_POOL`. If more memory is needed, choose suitable values for the workload; this is a small, manually sized demo example:
-
-   ```sql
-   ALTER SESSION SET CONTAINER=CDB$ROOT;
-   ALTER SYSTEM SET VECTOR_MEMORY_SIZE=256M SCOPE=BOTH;
-   ALTER SESSION SET CONTAINER=FREEPDB1;
-   ALTER SYSTEM SET VECTOR_MEMORY_SIZE=256M SCOPE=BOTH;
-   ```
-
-   The PDB value is a usage limit within the shared instance pool, not additional reserved memory. Check SGA capacity and existing usage. These commands do not apply to Autonomous Database; see [vector-pool sizing](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html).
-7. Reconnect as the **application user** to create the index once, then run either search example:
-
-   ```sql
-   @03-create-HNSW.sql
-   @04-semantic-search.sql
-   @05-rag-search.sql
-   ```
-
-   Edit the question near the top of each search script. RAG prints the answer and source links and replaces `rag-answer.txt` in SQLcl's current working directory. Generated answers and citations should be checked against the source excerpts.
-
 ## Scripts and sample files
 
 | File | Purpose |
 | --- | --- |
-| [00-settings.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/00-settings.sql) | Database setup values: schema, PDB, import directory and Ollama endpoint. |
-| [01-create-db-user.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/01-create-db-user.sql) | Create a new user and grant package, directory and network access. |
+| [01-create-db-user.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/01-create-db-user.sql) | Create a new user and grant package, directory and network access. **Run as SYS on the PDB** |
 | [02-json-col-configuration.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/02-json-col-configuration.sql) | Create the collection, staging and configuration tables and initial settings. |
 | [02a-load-chunks.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/02a-load-chunks.sql) | Read the NDJSON file into staging. |
 | [02b-generate-embeddings.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/02b-generate-embeddings.sql) | Call Ollama from Oracle and insert JSON documents with embeddings. |

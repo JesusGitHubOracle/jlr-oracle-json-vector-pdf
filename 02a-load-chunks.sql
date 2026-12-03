@@ -1,12 +1,12 @@
--- Run as JSON_VECTOR_PDF user AFTER copying "chunks.ndjson" to the database server.
--- Replaces ONLY staging. PDF_DOC_CHUNKS is preserved.
-
+SET DEFINE OFF
+SET SERVEROUTPUT ON
+WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 DECLARE
   f UTL_FILE.FILE_TYPE; line VARCHAR2(32767); n NUMBER:=0;
 BEGIN
   SAVEPOINT chunks_load;
   DELETE FROM PDF_CHUNKS_STAGE;
-  f:=UTL_FILE.FOPEN('PDF_IMPORT','chunks.ndjson','r',32767);
+  f:=UTL_FILE.FOPEN('PDF_CHUNKS_IMP','chunks.ndjson','r',32767);
   LOOP
     BEGIN UTL_FILE.GET_LINE(f,line); EXCEPTION WHEN NO_DATA_FOUND THEN EXIT; END;
     IF TRIM(line) IS NOT NULL THEN
@@ -22,6 +22,4 @@ EXCEPTION WHEN OTHERS THEN
 END;
 /
 COMMIT;
--- check how many chunks were staged.
-SELECT COUNT(*) AS staged_chunks 
-  FROM PDF_CHUNKS_STAGE;
+SELECT COUNT(*) AS staged_chunks FROM PDF_CHUNKS_STAGE;

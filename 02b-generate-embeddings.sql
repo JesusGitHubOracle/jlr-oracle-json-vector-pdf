@@ -1,16 +1,10 @@
--- All settings are read from Oracle; no client CLOB binds are used by the INSERT.
--- Run the WHOLE file in one SQLcl session so HTTP connection reuse applies.
 
-
--- Enable HTTP connection reuse for the session. 
-SET SERVEROUTPUT ON
+--  generate embeddings for all chunks in the staging table and insert them into the collection table PDF_DOC_CHUNKS
 BEGIN
     UTL_HTTP.SET_DETAILED_EXCP_SUPPORT(TRUE);
     UTL_HTTP.SET_PERSISTENT_CONN_SUPPORT(TRUE, 4);
 END;
 /
-
--- generate embeddings for the staged PDF chunks and store them in the JSON collection table.
 INSERT INTO PDF_DOC_CHUNKS (DATA)
 SELECT JSON_TRANSFORM(
     s.DATA,

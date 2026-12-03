@@ -87,8 +87,9 @@ Run whole SQL files with SQLcl. The defaults use schema `JSON_VECTOR_PDF`, PDB `
    @01-create-db-user.sql
    ```
 
-   It refuses to overwrite an existing user or redirect an existing directory object. To reuse a schema, apply only the required grants, directory setup and ACL block as a DBA. ORDS is optional; its example block is commented out.
-4. Connect as the **application user in the target PDB**, then configure, load, embed, and estimate memory:
+   To reuse a schema, apply only the required grants, directory setup and ACL block as a DBA.
+   
+5. Connect as the **application user in the target PDB**, then configure, load, embed, and estimate memory:
 
    ```sql
    CONNECT JSON_VECTOR_PDF@localhost:1521/FREEPDB1
@@ -99,7 +100,7 @@ Run whole SQL files with SQLcl. The defaults use schema `JSON_VECTOR_PDF`, PDB `
    ```
 
    Adjust the connection for your deployment. Existing configuration rows are preserved; changing `00-settings.sql` does not update them automatically. Review/update `PDF_RAG_CONFIG` and `PDF_RAG_RUNTIME` explicitly when reusing a schema. Staging is replaced on reload; existing collection documents are preserved.
-5. Review the advisor estimate and available vector memory **before index creation**. A DBA can inspect `V$VECTOR_MEMORY_POOL`. If more memory is needed, choose suitable values for the workload; this is a small, manually sized demo example:
+6. Review the advisor estimate and available vector memory **before index creation**. A DBA can inspect `V$VECTOR_MEMORY_POOL`. If more memory is needed, choose suitable values for the workload; this is a small, manually sized demo example:
 
    ```sql
    ALTER SESSION SET CONTAINER=CDB$ROOT;
@@ -109,7 +110,7 @@ Run whole SQL files with SQLcl. The defaults use schema `JSON_VECTOR_PDF`, PDB `
    ```
 
    The PDB value is a usage limit within the shared instance pool, not additional reserved memory. Check SGA capacity and existing usage. These commands do not apply to Autonomous Database; see [vector-pool sizing](https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html).
-6. Reconnect as the **application user** to create the index once, then run either search example:
+7. Reconnect as the **application user** to create the index once, then run either search example:
 
    ```sql
    @03-create-HNSW.sql

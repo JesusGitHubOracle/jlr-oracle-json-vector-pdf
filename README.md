@@ -65,7 +65,7 @@ Alternatively, download the supplied [chunks.ndjson](https://github.com/JesusGit
 
 Run whole SQL files with SQLcl. The defaults use schema `JSON_VECTOR_PDF`, PDB `FREEPDB1`, and import directory object `PDF_IMPORT`.
 
-1. Edit [00-settings.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/00-settings.sql): set the PDB, schema, tablespace, import path, and Ollama hostname/port. Use `127.0.0.1` for the same Linux host, `host.containers.internal` for Oracle in Podman on the Mac, or the appropriate private address. This hostname must be reachable **from Oracle**. Keep the embedding model, dimensions, and prefixes consistent with `preparation.json`; the supplied vector expressions use 768 dimensions.
+1. Edit [00-settings.sql](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/00-settings.sql): set the PDB, schema, tablespace, import path, and Ollama hostname/port. 
 2. On the database server, as the Oracle OS account, create the folder matching `import_path` and copy in the chunks file. For a remote server:
 
    ```bash

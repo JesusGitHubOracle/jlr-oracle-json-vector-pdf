@@ -42,7 +42,7 @@ If Oracle runs on another machine or in a container, [configure Ollama to accept
 
 A Python virtual environment is **recommended**, but is not required by the utility itself. Some OS-managed Python installations require an isolated environment to install packages; see the [Python virtual-environment guide](https://docs.python.org/3/library/venv.html).
 
-From the directory containing `[pdf_util.py](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/pdf_util.py)`, install the dependencies in your chosen Python environment:
+From the directory containing **[pdf_util.py](https://github.com/JesusGitHubOracle/jlr-oracle-json-vector-pdf/blob/main/pdf_util.py)***, install the dependencies in your chosen Python environment:
 
 ```bash
 python -m pip install -r requirements.txt

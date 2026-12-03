@@ -6,7 +6,7 @@ DEFINE app_tablespace = USERS
 DEFINE import_directory = PDF_IMPORT
 DEFINE import_path = /home/oracle/pdf_files
 DEFINE import_filename = chunks.ndjson
--- Same Linux host: 127.0.0.1. Oracle in Podman on the Mac: host.containers.internal.
+-- Same Linux host: 127.0.0.1. Oracle in Podman: host.containers.internal.
 -- Otherwise use the private hostname/IP reachable from the database server.
 DEFINE ollama_host = host.containers.internal
 DEFINE ollama_port = 11434

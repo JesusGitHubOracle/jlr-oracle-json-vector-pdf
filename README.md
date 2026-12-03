@@ -91,7 +91,7 @@ Run whole SQL files with SQLcl. The defaults use schema `JSON_VECTOR_PDF`, PDB `
 
 - [JSON Full-Text Search with Oracle AI Database ](https://github.com/JesusGitHubOracle/jlr-oracle-search)
 - [Oracle JSON: From relational to document store](https://github.com/JesusGitHubOracle/jlr-oracle-json)
-- [Build a Local RAG Implementation with Oracle AI Vector Search and Oracle JSON] ([blog link to be added after publication)](https://medium.com/@jesus.leonardo.robles/ask-your-oracle-docs-building-local-rag-with-oracle-ai-vector-search-oracle-json-and-ollama-d830a7618851?sharedUserId=jesus.leonardo.robles)
+- [Build a Local RAG Implementation with Oracle AI Vector Search and Oracle JSON] (https://medium.com/@jesus.leonardo.robles/ask-your-oracle-docs-building-local-rag-with-oracle-ai-vector-search-oracle-json-and-ollama-d830a7618851)
 - [Search and Chat with Your JSON Documents Using Oracle AI Database](https://medium.com/@jesus.leonardo.robles/search-and-chat-with-your-json-documents-using-oracle-ai-database-32629956fcac)
 - [Database & Cloud Technology Blog — JSON articles](https://blogs.oracle.com/coretec/category/crt-json)
 - [Oracle JSON Insights](https://www.oracle.com/database/what-is-json/technologies/database/)
